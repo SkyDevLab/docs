@@ -69,13 +69,21 @@ public abstract class ValueObject
 
     public override int GetHashCode()
     {
-        return GetEqualityComponents()
-            .Select(x => x != null ? x.GetHashCode() : 0)
-            .Aggregate((x, y) => x ^ y);
+        var hashCode = new HashCode();
+
+        foreach (var component in GetEqualityComponents())
+        {
+            hashCode.Add(component);
+        }
+
+        return hashCode.ToHashCode();
     }
     // Other utility methods
 }
 ```
+
+> [!NOTE]
+> The `GetHashCode` implementation combines the equality components using <xref:System.HashCode>. This preserves component order, avoids cancellation when multiple components produce identical hash codes (such as XOR cancellation), and safely handles null components or empty sequences.
 
 <a id="equal-op-overload"></a>
 
