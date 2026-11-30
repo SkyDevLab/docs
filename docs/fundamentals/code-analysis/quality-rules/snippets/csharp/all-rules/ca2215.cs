@@ -4,15 +4,7 @@ namespace ca2215
 {
     public class TypeA : IDisposable
     {
-        protected virtual void Dispose(bool disposing)
-        {
-            if (disposing)
-            {
-                // Dispose managed resources
-            }
-
-            // Free native resources
-        }
+        private bool _disposed;
 
         public void Dispose()
         {
@@ -20,21 +12,68 @@ namespace ca2215
             GC.SuppressFinalize(this);
         }
 
-        // Disposable types implement a finalizer.
-        ~TypeA()
+        protected virtual void Dispose(bool disposing)
         {
-            Dispose(false);
+            if (_disposed)
+            {
+                return;
+            }
+
+            if (disposing)
+            {
+                // Dispose managed resources owned by TypeA.
+            }
+
+            // Free unmanaged resources owned by TypeA, if any.
+
+            _disposed = true;
         }
     }
 
-    public class TypeB : TypeA
+    // Violates CA2215 because it does not call base.Dispose(disposing)
+    public class ViolatingTypeB : TypeA
     {
+        private bool _disposed;
+
         protected override void Dispose(bool disposing)
         {
-            if (!disposing)
+            if (_disposed)
             {
-                base.Dispose(false);
+                return;
             }
+
+            if (disposing)
+            {
+                // Dispose managed resources owned by ViolatingTypeB.
+            }
+
+            _disposed = true;
+
+            // Missing call to base.Dispose(disposing)
+        }
+    }
+
+    // Fixes the violation by properly calling base.Dispose(disposing)
+    public class CorrectTypeB : TypeA
+    {
+        private bool _disposed;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            if (disposing)
+            {
+                // Dispose managed resources owned by CorrectTypeB.
+            }
+
+            _disposed = true;
+
+            // Call base class Dispose to ensure base resources are released.
+            base.Dispose(disposing);
         }
     }
 }

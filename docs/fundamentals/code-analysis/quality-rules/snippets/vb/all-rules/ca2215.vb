@@ -3,34 +3,70 @@ Namespace ca2215
     Public Class TypeA
         Implements IDisposable
 
-        Protected Overridable Overloads Sub Dispose(disposing As Boolean)
-            If disposing Then
-                ' dispose managed resources
-            End If
-            
-            ' free native resources
-        End Sub
+        Private _disposed As Boolean
 
         Public Overloads Sub Dispose() Implements IDisposable.Dispose
             Dispose(True)
             GC.SuppressFinalize(Me)
         End Sub
 
-        ' Disposable types implement a finalizer.
-        Protected Overrides Sub Finalize()
-            Dispose(False)
-            MyBase.Finalize()
+        Protected Overridable Overloads Sub Dispose(disposing As Boolean)
+            If _disposed Then
+                Return
+            End If
+
+            If disposing Then
+                ' Dispose managed resources owned by TypeA.
+            End If
+
+            ' Free unmanaged resources owned by TypeA, if any.
+
+            _disposed = True
         End Sub
 
     End Class
 
-    Public Class TypeB
+    ' Violates CA2215 because it does not call MyBase.Dispose(disposing)
+    Public Class ViolatingTypeB
         Inherits TypeA
 
+        Private _disposed As Boolean
+
         Protected Overrides Sub Dispose(disposing As Boolean)
-            If Not disposing Then
-                MyBase.Dispose(False)
+            If _disposed Then
+                Return
             End If
+
+            If disposing Then
+                ' Dispose managed resources owned by ViolatingTypeB.
+            End If
+
+            _disposed = True
+
+            ' Missing call to MyBase.Dispose(disposing)
+        End Sub
+
+    End Class
+
+    ' Fixes the violation by properly calling MyBase.Dispose(disposing)
+    Public Class CorrectTypeB
+        Inherits TypeA
+
+        Private _disposed As Boolean
+
+        Protected Overrides Sub Dispose(disposing As Boolean)
+            If _disposed Then
+                Return
+            End If
+
+            If disposing Then
+                ' Dispose managed resources owned by CorrectTypeB.
+            End If
+
+            _disposed = True
+
+            ' Call base class Dispose to ensure base resources are released.
+            MyBase.Dispose(disposing)
         End Sub
 
     End Class
