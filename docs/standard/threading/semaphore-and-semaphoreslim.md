@@ -1,6 +1,6 @@
 ---
 title: "Semaphore and SemaphoreSlim"
-description: Learn about Semaphore & SemaphoreSlim. Class Semaphore is a thin wrapper around the Win32 semaphore object. Class SemaphoreSlim is a fast lightweight semaphore.
+description: Learn about Semaphore and SemaphoreSlim in .NET, which are counting semaphores that control access to a pool of resources.
 ms.date: "03/12/2026"
 helpviewer_keywords:
   - "counting semaphores"
@@ -14,7 +14,7 @@ ai-usage: ai-assisted
 ---
 # Semaphore and SemaphoreSlim
 
-The <xref:System.Threading.Semaphore?displayProperty=nameWithType> class represents a named (systemwide) or local semaphore. It's a thin wrapper around the Win32 semaphore object. Win32 semaphores are counting semaphores that control access to a pool of resources.
+The <xref:System.Threading.Semaphore?displayProperty=nameWithType> class represents a counting semaphore that controls access to a pool of resources. Local (unnamed) `Semaphore` instances are supported on all platforms for synchronizing threads within a single process. On Windows, `Semaphore` wraps the Win32 semaphore object and also supports named (systemwide) semaphores for synchronizing across processes. On Unix-based platforms, named semaphores aren't supported, and specifying a non-null name throws a <xref:System.PlatformNotSupportedException>.
 
 The <xref:System.Threading.SemaphoreSlim> class represents a lightweight, fast semaphore that can be used for waiting within a single process when wait times are expected to be short. During the spin-wait phase, the CPU is actively spinning—it's not idle. How short "short" needs to be depends on the nature of the wait: if threads are competing for CPU resources, the spinning thread is consuming CPU time, so the wait should be very brief, measured in microseconds. If the wait is for a non-CPU-bound resource (such as I/O), the spin-wait overhead is less of a concern and the acceptable wait can be somewhat longer, measured in milliseconds. When wait times are unpredictable or expected to be significant, use <xref:System.Threading.Semaphore?displayProperty=nameWithType> instead, which doesn't spin. <xref:System.Threading.SemaphoreSlim> relies as much as possible on synchronization primitives provided by the common language runtime (CLR). However, it also provides lazily initialized, kernel-based wait handles as necessary to support waiting on multiple semaphores. <xref:System.Threading.SemaphoreSlim> also supports the use of cancellation tokens, but it doesn't support named semaphores or the use of a wait handle for synchronization.
 
@@ -32,7 +32,7 @@ Ensure that a thread doesn't release the semaphore too many times. For example, 
 
 ## Named semaphores
 
-The Windows operating system allows semaphores to have names. A named semaphore is system wide—once created, it's visible to all threads in all processes. Named semaphores can therefore synchronize the activities of processes as well as threads.
+On Windows, semaphores can have names. A named semaphore is system wide—once created, it's visible to all threads in all processes on the machine. Named semaphores can therefore synchronize the activities of processes as well as threads. Named semaphores (and `SemaphoreSecurity` access control) are supported only on Windows; on Unix-based platforms, creating or opening a named semaphore throws a <xref:System.PlatformNotSupportedException>.
 
 Create a <xref:System.Threading.Semaphore> object that represents a named system semaphore by using one of the constructors that specifies a name.
 
