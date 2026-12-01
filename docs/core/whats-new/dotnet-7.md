@@ -17,10 +17,13 @@ Performance is a key focus of .NET 7, and all of its features are designed with 
 - On-stack replacement (OSR) is a complement to tiered compilation. It allows the runtime to change the code executed by a currently running method in the middle of its execution (that is, while it's "on stack"). Long-running methods can switch to more optimized versions mid-execution.
 - Profile-guided optimization (PGO) now works with OSR and is easier to enable (by adding `<TieredPGO>true</TieredPGO>` to your project file). PGO can also instrument and optimize additional things, such as delegates.
 - Improved code generation for Arm64.
-- [Native AOT](../deploying/native-aot/index.md) produces a standalone executable in the target platform's file format with no external dependencies. It's entirely native, with no IL or JIT, and provides fast startup time and a small, self-contained deployment. In .NET 7, Native AOT focuses on console apps and requires apps to be trimmed.
 - Performance improvements to the Mono runtime, which powers Blazor WebAssembly, Android, and iOS apps.
 
 For a detailed look at many of the performance-focused features that make .NET 7 so fast, see the [Performance improvements in .NET 7](https://devblogs.microsoft.com/dotnet/performance_improvements_in_net_7/) blog post.
+
+## Native AOT
+
+Native AOT deployment produces a self-contained executable in the target platform's file format that doesn't require an installed .NET runtime (though it can still depend on native platform libraries). AOT-compiled apps contain native code with no IL or JIT, providing fast startup time and reduced memory and disk footprint. In .NET 7, Native AOT focuses on console apps and requires apps to be trimmed. For more information, see [Native AOT deployment](../deploying/native-aot/index.md).
 
 ## System.Text.Json serialization
 
