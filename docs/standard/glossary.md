@@ -269,13 +269,9 @@ Legacy .NET documentation sometimes uses ".NET platform" to mean either an [impl
 
 ## POCO
 
-A POCO&mdash;or a plain old class/[CLR](#clr) object&mdash;is a .NET data structure that contains only public properties or fields. A POCO shouldn't contain any other members, such as:
+A POCO&mdash;or plain old [CLR](#clr) object (sometimes called a plain old class object)&mdash;is an ordinary .NET object that doesn't depend on framework-specific base classes, attributes, or contracts. Unlike types tightly coupled to a persistence or UI framework, a POCO isn't required to inherit from a framework base type or implement a framework-defined interface.
 
-- methods
-- events
-- delegates
-
-These objects are used primarily as data transfer objects (DTOs). A pure *POCO* won't inherit another object, or implement an interface. It's common for POCOs to be used with serialization.
+POCOs can contain behavior (such as methods, validation, or events) as well as data, and they can use ordinary inheritance or interfaces as needed by your design. For example, rich domain entities in [microservice domain models](../architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model.md#rich-domain-model-versus-anemic-domain-model) are often implemented as POCOs with domain behavior. Data-only structures used for serialization or as data transfer objects (DTOs) are a common subset of POCOs, not the full definition.
 
 ## runtime
 
