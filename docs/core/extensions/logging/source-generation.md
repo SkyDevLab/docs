@@ -102,7 +102,7 @@ public static partial void WarningLogMethod(
 
 ### Case-insensitive template name support
 
-The generator does a case-insensitive comparison between items in the message template and argument names in the log message. This means that when the `ILogger` enumerates the state, the argument is picked up by the message template, which can make the logs nicer to consume:
+The generator does a case-insensitive comparison between items in the message template and parameter names in the log method. This means you can follow standard camelCase naming for C# method parameters while using [Pascal casing](../../../standard/design-guidelines/capitalization-conventions.md) for placeholder names in the template (for example, `{City}` and `{Province}`). Pascal casing is recommended as a style convention—not a generator requirement—because placeholder names become property names in structured log data (see [Log message template formatting](overview.md#log-message-template-formatting)):
 
 :::code language="csharp" source="./snippets/source-generation/csharp/LogMethodAnatomy/CaseInsensitiveExample.cs" id="CaseInsensitiveNames":::
 
