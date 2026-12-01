@@ -52,6 +52,19 @@ In this case, the library name variations are tried in the following order:
 
 <sup>1</sup> Path is checked only if the library name does not contain a directory separator character (`/`).
 
+## Native assets from NuGet packages
+
+In .NET Core and .NET 5+, NuGet packages can ship platform-specific native libraries under `runtimes/{rid}/native/` (distinct from managed platform-specific assemblies under `runtimes/{rid}/lib/{tfm}/`). You don't need a custom import resolver for ordinary package assets:
+
+- During a portable (RID-less) build or publish, the SDK preserves the `runtimes/{rid}/native/` subdirectories and records the native asset paths in the application's *.deps.json* file.
+- At startup, the .NET host reads *.deps.json*, selects the assets matching the current platform's [Runtime Identifier (RID)](../../core/rid-catalog.md), and populates the native probing paths (`NATIVE_DLL_SEARCH_DIRECTORIES`) so P/Invoke calls can load them by library name without scanning arbitrary `runtimes` folders.
+- During a RID-specific publish, the SDK copies only the native libraries for the target RID directly into the publish output directory.
+
+> [!NOTE]
+> Dependency metadata probing via *.deps.json* applies to .NET Core and .NET 5+. .NET Framework doesn't use *.deps.json* for native library resolution.
+
+For more information, see [Native files in .NET packages](/nuget/create-packages/native-files-in-net-packages) and [Default probing (Native library probing)](../../core/dependency-loading/default-probing.md#native-library-probing).
+
 ## Custom import resolver
 
 In more complex scenarios, you can use <xref:System.Runtime.InteropServices.NativeLibrary.SetDllImportResolver*> to resolve DLL imports at runtime. In the following example, `nativedep` is resolved to `nativedep_avx2` if the CPU supports it.
